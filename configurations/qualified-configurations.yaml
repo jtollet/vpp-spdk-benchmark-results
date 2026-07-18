@@ -1,0 +1,56 @@
+common:
+  date: 2026-07-18
+  physical_link: 100GbE
+  target_platform: NVIDIA BlueField-3
+  target_architecture: aarch64
+  initiator_architecture: x86_64
+  target_host: <REDACTED_TARGET_HOST>
+  initiator_host: <REDACTED_INITIATOR_HOST>
+  addresses: <REDACTED>
+  mtu: 9000
+  target_polling_cores: 4
+  target_cpu_list: [2, 3, 4, 5]
+  nvme_tcp_paths: 4
+  tso: true
+  gro: false
+  spdk_version: 26.09-pre
+  spdk_base_commit: 253f241cd808b8deee9b30d856c21a8be192c36c
+
+vpp_spdk_plugin:
+  vpp_driver: native-rdma-dv
+  rx_queues: 4
+  rx_descriptors: 512
+  tx_descriptors: 1024
+  striding_rq: false
+  vpp_packet_buffers: 32768
+  tcp_mtu: 9000
+  tcp_pacing: false
+  nvmf_zcopy: true
+  c2h_direct_sock: true
+  c2h_success: false
+  spdk_thread_api: spdk_thread_lib_init_ext/spdk_thread_poll
+  plugin_artifact_sha256: 37230e66d5a11c7adad892c29e9edab64b84ba037e128e573a5d84d26b1515d1
+
+spdk_posix:
+  tcp_stack: linux-kernel
+  socket_backend: posix
+  send_zerocopy: true
+  send_zerocopy_threshold: 32768
+  c2h_success: false
+
+spdk_io_uring:
+  tcp_stack: linux-kernel
+  socket_backend: io_uring
+  config_uring: true
+  send_zerocopy: true
+  send_zerocopy_threshold: 32768
+  c2h_success: true
+
+spdk_xlio:
+  xlio_version: 3.70.3
+  profile: nvme_bf3
+  tso: true
+  lro: true
+  striding_rq: true
+  rx_wre: 32
+  tx_wre: 1024

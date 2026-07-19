@@ -127,6 +127,7 @@ behavior and whole-system CPU counters.
 - `derived/`: per-workload medians and pairwise comparison CSV files.
 - `reports/`: detailed findings and qualification notes.
 - `configurations/`: public, redacted descriptions of the tested targets.
+- `article-assets/`: publication-ready architecture, topology, and result figures.
 - `scripts/`: benchmark, summarization, comparison, and validation scripts.
 - `MANIFEST.sha256`: checksums generated after the privacy audit.
 

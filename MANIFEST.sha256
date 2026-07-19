@@ -1,7 +1,11 @@
 cf237c7aff44efbe6e502e645c3e06da03a69d7bdeb43392108ef3348143417e  ./.gitignore
 8c91e3679481433ae97a1232e5b2b0be980b2de60137e31cd0b943e1d67cc83a  ./METHODOLOGY.md
-d9a7cacf90514b2b14a1238d89b4c1c1759f0f8e6f7501e91c2b86031af5f2a0  ./README.md
+41e1117c35c05f80f85864ef59717e7bab5bbb1fb1e620e35441dce8d20274ab  ./README.md
 50b9b0121b3c165abf16ada48e211e5259e56fc3e9960b9494372a9f285f47e4  ./SANITIZATION.md
+781e91b151ccbf2b42d48c1d6ce8db08c8f63ac8e8d88e063a4f32ed00b7a4aa  ./article-assets/architecture.png
+244515e6c553b201ad657f48aeec1f64ed613f9f8bf30328d1fd03c386119da3  ./article-assets/raw-throughput.png
+58121c26e858c31f6fe505d4b5937985455c33c34f518fb9425741388a2becc8  ./article-assets/system-efficiency.png
+fbabd732b8eef5af865abb34c531325a99407fba73c57d516fb524ab949ecdb8  ./article-assets/topology.png
 79c12c5e8cfb3f638379d11d1b3ede2788766e79ff35ed3c5239dd5a2e64b1dc  ./configurations/2026-07-19-spdk2605-large-io.yaml
 426b1a5aadbba5618bf8548f1230545a2bf95460afa8bd78bd40cf8949499ec4  ./configurations/2026-07-19-spdk2605-lock-qualification.yaml
 4c9624cd80bbd8465ad66764c3acbf171cfd2743e21d56de1c341ffb87ca9313  ./configurations/qualified-configurations.yaml

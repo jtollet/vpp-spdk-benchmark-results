@@ -1,0 +1,19 @@
+diff --git a/module/sock/posix/posix.c b/module/sock/posix/posix.c
+--- a/module/sock/posix/posix.c
++++ b/module/sock/posix/posix.c
+@@ -1745,6 +1745,15 @@ posix_sock_set_recvlowat(struct spdk_sock *_sock, int nbytes)
+ 
+ 	val = nbytes;
+ 	rc = setsockopt(sock->fd, SOL_SOCKET, SO_RCVLOWAT, &val, sizeof val);
++	/*
++	 * A receive low-water mark of one is the normal socket default.  Some
++	 * userspace socket providers, including XLIO, preserve that behaviour but
++	 * don't implement the SO_RCVLOWAT setsockopt and return ENOPROTOOPT.  In
++	 * that case the requested semantics are already in effect.
++	 */
++	if (rc < 0 && errno == ENOPROTOOPT && nbytes == 1) {
++		return 0;
++	}
+ 	return rc < 0 ? -errno : rc;
+ }
+ 

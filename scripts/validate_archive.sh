@@ -40,5 +40,9 @@ check_run 2026-07-19-vpp-spdk-plugin-final 42
 check_run 2026-07-19-vpp-spdk-plugin-socket-lockless-rejected 42
 check_run 2026-07-19-vpp-spdk-plugin-baseline 42
 check_run 2026-07-19-spdk-xlio-reference 42
+check_run 2026-07-19-large-io-vpp-spdk-plugin 18
+check_run 2026-07-19-large-io-spdk-posix 18
+check_run 2026-07-19-large-io-spdk-io-uring 18
+check_run 2026-07-19-large-io-spdk-xlio 18
 
 echo "archive validation passed"

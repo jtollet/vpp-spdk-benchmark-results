@@ -1,0 +1,68 @@
+common:
+  date: 2026-07-19
+  physical_link: 100GbE
+  target_platform: NVIDIA BlueField-3
+  target_architecture: aarch64
+  initiator_architecture: x86_64
+  target_host: <REDACTED_TARGET_HOST>
+  initiator_host: <REDACTED_INITIATOR_HOST>
+  addresses: <REDACTED>
+  mtu: 9000
+  nvme_tcp_paths: 4
+  target_polling_cores: 4
+  target_cpu_list: [2, 3, 4, 5]
+  spdk_version: 26.05
+  fio_version: 3.36
+  ioengine: libaio
+  direct_io: true
+  runtime_seconds: 12
+  ramp_seconds: 3
+  repetitions: 3
+  jobs: 4
+  queue_depth_per_job: 2
+  request_sizes: [2MiB, 4MiB, 8MiB]
+  nvmf_max_io_size: 1MiB
+  nvmf_zcopy: true
+  tso: true
+  gro: false
+
+vpp_spdk_plugin:
+  integration: in-process
+  tcp_stack: VPP HostStack
+  driver: native-rdma-dv
+  workers: 4
+  rx_queues: 4
+  rx_descriptors: 512
+  tx_descriptors: 1024
+  striding_rq: false
+  vpp_packet_buffers: 32768
+  tcp_mtu: 9000
+  tcp_pacing: false
+  c2h_direct_sock: true
+  spdk_thread_api: spdk_thread_lib_init_ext/spdk_thread_poll
+
+spdk_posix:
+  integration: standalone-process
+  tcp_stack: Linux kernel
+  socket_backend: posix
+  reactors: 4
+
+spdk_io_uring:
+  integration: standalone-process
+  tcp_stack: Linux kernel
+  socket_backend: io_uring
+  config_uring: true
+  reactors: 4
+
+spdk_xlio:
+  integration: standalone-process-with-interposition
+  tcp_stack: XLIO
+  socket_backend: posix-interposed
+  xlio_version: 3.70.3
+  profile: nvme_bf3
+  reactors: 4
+  tso: true
+  lro: true
+  rx_wre: 32
+  tx_wre: 1024
+  compatibility_patch: ignore ENOPROTOOPT for SO_RCVLOWAT=1 only

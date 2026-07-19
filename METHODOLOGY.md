@@ -46,6 +46,29 @@ reported value is the median.
 Single-job fio is pinned to initiator CPU 1. Multijob fio uses a fixed split
 CPU list. The same initiator placement is used for every qualified matrix.
 
+### Matched SPDK 26.05 large-I/O matrix
+
+The 2026-07-19 large-I/O campaign is a separate, fully version-matched matrix:
+
+- VPP/SPDK plugin, SPDK/POSIX, SPDK/io_uring, and SPDK/XLIO all use SPDK
+  26.05;
+- XLIO is version 3.70.3;
+- fio uses 2, 4, and 8 MiB sequential reads and writes;
+- four jobs run at QD2 per job;
+- the aggregate in-flight data is therefore 16, 32, or 64 MiB;
+- all samples use fio 3.36, libaio, direct I/O, a 3-second ramp, a 12-second
+  measurement interval, and three repetitions.
+
+The qualified SPDK transport advertises a 1 MiB maximum I/O size. Linux splits
+the larger fio requests into NVMe commands no larger than 1 MiB. The matrix
+therefore measures large fio/application requests while preserving the same
+qualified target transport configuration.
+
+The standalone SPDK 26.05 build enables both POSIX and io_uring socket
+modules. XLIO requires a compatibility fallback because it returns
+`ENOPROTOOPT` for `SO_RCVLOWAT`; the fallback is accepted only for a requested
+one-byte low-water mark, which is already the default behavior.
+
 ## CPU accounting
 
 Each sample records exact counters before and after fio:
@@ -76,3 +99,6 @@ A full matrix is qualified only when it has:
 The POSIX and io_uring settings were tuned before qualification. The rejected
 or diagnostic settings remain clearly separated from the headline data.
 
+The matched large-I/O matrix applies the same rule with six workloads: 18 fio
+JSON files, 18 exact CPU samples, zero fio job errors, and an empty filtered
+kernel-error report for each backend.

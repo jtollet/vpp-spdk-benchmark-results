@@ -36,5 +36,9 @@ check_run spdk-xlio-confirmation-1 42
 check_run spdk-xlio-confirmation-2 42
 check_run diagnostic-posix-zerocopy-threshold-zero 42
 check_run diagnostic-io-uring-without-c2h-success 9
+check_run 2026-07-19-vpp-spdk-plugin-final 42
+check_run 2026-07-19-vpp-spdk-plugin-socket-lockless-rejected 42
+check_run 2026-07-19-vpp-spdk-plugin-baseline 42
+check_run 2026-07-19-spdk-xlio-reference 42
 
 echo "archive validation passed"

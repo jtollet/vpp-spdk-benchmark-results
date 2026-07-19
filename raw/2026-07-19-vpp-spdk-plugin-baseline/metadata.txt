@@ -1,0 +1,14 @@
+label=vpp_spdk2605_nativewip_rdmaport_rx512_buf32k_baseline_4r
+device=/dev/nvme0n1
+runtime=8
+ramp_time=2
+repetitions=3
+invalidate=0
+ioengine=libaio
+case_list=all
+target_polling_cores=4
+target_cpu_accounting=exact_before_after
+target=<REDACTED_TARGET_HOST>
+initiator=<REDACTED_INITIATOR_HOST>
+benchmark_date=2026-07-19
+qualification=pre_optimization_baseline

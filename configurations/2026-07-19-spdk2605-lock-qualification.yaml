@@ -1,0 +1,64 @@
+campaign:
+  date: 2026-07-19
+  purpose: qualify owner-thread lock removal in the VPP/SPDK socket backend
+  physical_link: 100GbE
+  target_platform: NVIDIA BlueField-3
+  target_architecture: aarch64
+  initiator_architecture: x86_64
+  target_host: <REDACTED_TARGET_HOST>
+  initiator_host: <REDACTED_INITIATOR_HOST>
+  addresses: <REDACTED>
+  nvme_tcp_paths: 4
+  fio_version: 3.36
+  fio_cases: 14
+  repetitions: 3
+
+common_target:
+  polling_cores: 4
+  polling_cpu_list: [2, 3, 4, 5]
+  mtu: 9000
+  tso: true
+  gso_max_size: 65536
+  gro: false
+  tcp_pacing: false
+  spdk_version: 26.05
+  bdev: malloc
+  nvmf_zcopy: true
+  c2h_success: false
+  c2h_direct_sock: true
+  max_io_qpairs_per_controller: 16
+  initiator_queue_depth: 64
+
+vpp_spdk_final:
+  gerrit_change: 46292
+  gerrit_revision: a525aefa112056a929ca77cf3611512daa7ec4b6
+  socket_source_sha256: ac7554948fd17a395b32e9b4ccf72e2b8b0283fa3aac5d11a92b923721a3ea59
+  plugin_artifact_sha256: e0e9d84f6a0f5c92c254337fd7e774fe10a14f6d53c9fa4916fe41f748e74ede
+  spdk_polling: native_spdk_thread_poll
+  vpp_driver: native_rdma_dv
+  rx_queues: 4
+  rx_descriptors: 512
+  tx_descriptors: 1024
+  rss: ipv4
+  striding_rq: false
+  vpp_default_buffer_data_size: 32768
+  vpp_buffers_per_numa: 65536
+  tcp_mtu: 9000
+  tcp_max_rx_fifo: 128m
+  session_placement: [17, 17, 17, 17]
+  session_affinity_errors: 0
+  callback_lookup: per_worker_session_map
+  owner_thread_group_queues: lockless
+  socket_state_locks: retained
+  listener_and_cross_worker_locks: retained
+
+vpp_spdk_rejected_variant:
+  difference_from_final: socket_state_locks_removed_on_owner_thread
+  disposition: rejected
+  reason: no reproducible aggregate gain and weaker safety margin
+
+xlio_reference:
+  date: 2026-07-18
+  polling_cores: 4
+  profile: nvme_bf3
+  note: prior qualified reference; not a same-session rerun

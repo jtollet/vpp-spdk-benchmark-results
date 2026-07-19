@@ -1,0 +1,14 @@
+label=xlio_spdk2605_memlock_final_repin_4r
+device=/dev/nvme0n1
+runtime=12
+ramp_time=3
+repetitions=3
+invalidate=0
+ioengine=libaio
+case_list=all
+target_polling_cores=4
+target_cpu_accounting=exact_before_after
+target=<REDACTED_TARGET_HOST>
+initiator=<REDACTED_INITIATOR_HOST>
+benchmark_date=2026-07-18
+qualification=prior_qualified_reference

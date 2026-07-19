@@ -25,3 +25,7 @@ hostnames, usernames, email addresses, PCI BDFs, UUIDs, serials, and private
 home-directory paths before publication. `MANIFEST.sha256` is generated only
 after that audit succeeds.
 
+The 2026-07-19 checkpoint follows the same allowlist. Its original metadata,
+NVMe subsystem dumps, kernel journals, hostnames, addresses, process IDs, and
+private source paths are excluded. Public metadata files are regenerated from
+non-identifying test parameters.

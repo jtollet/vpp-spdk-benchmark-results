@@ -24,6 +24,20 @@ The important exception is 1 MiB sequential read: the plugin reaches
 io_uring. The data therefore supports broad superiority, but not a claim that
 the plugin wins every individual workload.
 
+## 2026-07-19 WIP lock qualification
+
+A separate SPDK 26.05 checkpoint qualifies the latest Gerrit WIP plugin. The
+retained implementation uses direct per-worker session lookup and lockless
+owner-thread group queues, while keeping socket-state locks. It is 1.074x more
+efficient than its pre-optimization baseline using whole-system CPU.
+
+Against the prior four-reactor XLIO reference it reaches 1.364x geometric-mean
+whole-system efficiency and wins 11/14 workloads. The three QD1 workloads
+remain behind. Because the XLIO reference was collected the previous day with
+a longer runtime, this is an interim reference comparison, not the final
+matched-run blog result. See
+[the lock qualification report](reports/BF3_PLUGIN_LOCK_QUALIFICATION_20260719.md).
+
 ## Repository contents
 
 - `raw/`: fio JSON and exact before/after CPU counters for each run.

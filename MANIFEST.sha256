@@ -3,6 +3,8 @@ cf237c7aff44efbe6e502e645c3e06da03a69d7bdeb43392108ef3348143417e  ./.gitignore
 41e1117c35c05f80f85864ef59717e7bab5bbb1fb1e620e35441dce8d20274ab  ./README.md
 50b9b0121b3c165abf16ada48e211e5259e56fc3e9960b9494372a9f285f47e4  ./SANITIZATION.md
 781e91b151ccbf2b42d48c1d6ce8db08c8f63ac8e8d88e063a4f32ed00b7a4aa  ./article-assets/architecture.png
+431960bc9e005da1e496ff4a04cadf0685e3c676ad22a2f0b4056b44f5b3b7d6  ./article-assets/efficiency-results-table.png
+cc5767e2dbc0d295800a56364befd3bb697498e80f37fa94b6d91257a5f40652  ./article-assets/raw-results-table.png
 244515e6c553b201ad657f48aeec1f64ed613f9f8bf30328d1fd03c386119da3  ./article-assets/raw-throughput.png
 58121c26e858c31f6fe505d4b5937985455c33c34f518fb9425741388a2becc8  ./article-assets/system-efficiency.png
 fbabd732b8eef5af865abb34c531325a99407fba73c57d516fb524ab949ecdb8  ./article-assets/topology.png
